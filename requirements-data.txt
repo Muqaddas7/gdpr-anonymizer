@@ -1,0 +1,4 @@
+# Data exploration and download tools (not needed in the production image)
+-r requirements.txt
+fiftyone
+pandas
