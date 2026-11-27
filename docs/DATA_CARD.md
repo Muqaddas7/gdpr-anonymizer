@@ -13,10 +13,16 @@ and inspected.
 - Annotation format: CSV with normalized boxes (XMin, XMax, YMin, YMax),
   plus flags such as IsOccluded, IsTruncated, IsGroupOf, IsDepiction.
 - Image license: stored per image in the image information file (License
-  column). Licenses can differ between images, so the final image set is
-  filtered and a breakdown is recorded here. TODO
+  column). In the validation and test splits, all images that contain
+  these classes (3,843 and 11,335 images) are CC BY 2.0. Train split
+  breakdown: TODO (computed on Colab).
 - Annotation license: TODO (confirm on the official description page).
-- Size after filtering (images and boxes per class and split): TODO
+- Size (boxes and images), counted from the official CSV files:
+  - Validation: Human face 5,594 boxes in 3,124 images; Vehicle
+    registration plate 987 boxes in 724 images.
+  - Test: Human face 17,008 boxes in 9,292 images; Vehicle registration
+    plate 2,843 boxes in 2,065 images.
+  - Train: TODO (computed on Colab, the CSV is large).
 - Download method: FiftyOne, limited to the two classes above.
 
 ### 1.2 WIDER FACE (planned, optional)
@@ -68,6 +74,13 @@ Recall is reported overall and per slice:
 - Group boxes mark crowds as one box, which does not match per-face
   anonymization.
 - No night or video footage is included. Video behavior is tested separately.
+- Class imbalance: plates have roughly one sixth as many boxes as faces
+  in the validation and test splits.
+- Faces and plates rarely appear together (about 5 validation and 22 test
+  images contain both), unlike a real street or dashcam scene.
+- About 12% of face boxes are depictions (cartoons, paintings, posters),
+  which are not real people. Whether to keep them for training is an open
+  decision.
 
 ## 6. Privacy and ethics
 
